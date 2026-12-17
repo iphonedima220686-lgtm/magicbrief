@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0b12">
+<title>Бриф · Magic AI Studio</title>
+<style>
+  :root{
+    --ink:#16121d;
+    --ink-soft:#6f6880;
+    --line:#e6e0ee;
+    --accent:#ff7a1a;
+    --accent-2:#ffb347;
+    --card:#ffffff;
+    --bg:#0c0b12;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 40% at 85% 0%,rgba(255,122,26,.30),transparent 65%),
+      radial-gradient(70% 50% at 10% 8%,rgba(120,70,210,.18),transparent 70%),
+      radial-gradient(60% 35% at 50% 100%,rgba(255,122,26,.10),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:30px 16px 44px}
+  header{text-align:center;padding:4px 8px 4px}
+  .logo{
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
+    font-size:13px;letter-spacing:.28em;font-weight:800;color:#fff;text-transform:uppercase;
+  }
+  .logo i{
+    width:10px;height:10px;border-radius:50%;display:inline-block;
+    background:radial-gradient(circle at 35% 35%,#ffd08a,#ff6a10);
+    box-shadow:0 0 14px rgba(255,122,26,.9);
+  }
+  h1{
+    font-size:38px;line-height:1.02;letter-spacing:.12em;margin:0 0 14px;
+    font-weight:800;text-transform:uppercase;color:#fff;
+  }
+  .lead{font-size:15.5px;line-height:1.5;margin:0 auto;max-width:450px;color:#cfc8dc}
+  .progress{position:sticky;top:0;z-index:20;margin:20px 0 14px;padding:10px 0 12px;
+    background:linear-gradient(180deg,rgba(12,11,18,.96),rgba(12,11,18,0));backdrop-filter:blur(4px)}
+  .progress .track{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+  .progress .bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5e1a,#ffb347);transition:width .25s ease}
+  .progress .txt{font-size:12.5px;color:#b7afc9;text-align:right;margin-top:6px;letter-spacing:.02em}
+  .card{background:var(--card);border-radius:22px;padding:18px 18px 16px;margin:0 0 16px;
+    box-shadow:0 14px 34px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.6) inset}
+  .q{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+  .num{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;color:#1a0d05;background:linear-gradient(135deg,#ffb347,#ff6a10);
+    box-shadow:0 4px 12px rgba(255,106,16,.4);margin-top:1px}
+  label.qtext{font-size:18px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .sub{font-size:13px;color:var(--ink-soft);margin:-4px 0 10px 38px;line-height:1.35}
+  textarea{width:100%;min-height:104px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;
+    padding:12px 13px;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);
+    background:#fbf9fe;outline:none;transition:border-color .15s,box-shadow .15s}
+  textarea::placeholder{color:#a9a2b8}
+  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,26,.16);background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .chip{position:relative;cursor:pointer}
+  .chip input{position:absolute;opacity:0;width:0;height:0}
+  .chip span{display:inline-block;padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);
+    background:#fbf9fe;font-size:14.5px;font-weight:600;color:#3d3550;transition:all .12s ease}
+  .chip input:checked + span{background:#fff1e3;border-color:var(--accent);color:#b34a00;box-shadow:0 0 0 3px rgba(255,122,26,.12)}
+  .actions{margin-top:22px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;
+    padding:16px 18px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;
+    transition:transform .08s ease,opacity .15s ease;text-decoration:none}
+  .btn:active{transform:scale(.985)}
+  .btn.primary{background:linear-gradient(135deg,#ffb347,#ff6a10);color:#1b0d04;box-shadow:0 10px 26px rgba(255,106,16,.4)}
+  .btn.gold{background:linear-gradient(135deg,#ffb347,#ff6a10);color:#1b0d04;box-shadow:0 10px 26px rgba(255,106,16,.4)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .hint{font-size:12.5px;color:#b7afc9;text-align:center;margin:10px 4px 0;line-height:1.4}
+  .footer{margin-top:28px;border-radius:24px;padding:20px 18px;font-size:13px;line-height:1.45;text-align:center;
+    color:#e9e2f5;background:radial-gradient(120% 90% at 50% 0%,rgba(255,122,26,.28),transparent 65%),#15121d;
+    border:1px solid rgba(255,122,26,.25);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .footer b{color:#fff}
+  #result{display:none}
+  .done-head{text-align:center;padding:6px 0 16px}
+  .done-head .badge{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg,#ffb347,#ff6a10);color:#1b0d04;font-size:30px;font-weight:800;
+    box-shadow:0 10px 26px rgba(255,106,16,.45);margin-bottom:10px}
+  .done-head h2{margin:0 0 6px;font-size:24px;color:#fff}
+  .done-head p{margin:0;font-size:14.5px;color:#b7afc9}
+  .result-card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.45);
+    white-space:pre-wrap;font-size:15px;line-height:1.5;color:var(--ink);max-height:46vh;overflow:auto}
+  .sent-banner{background:#e9f9ee;border:1.5px solid #7ed6a1;color:#125c33;border-radius:16px;padding:12px 14px;font-size:14.5px;font-weight:600;margin:0 0 14px;text-align:center;line-height:1.35}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#fff;color:#16121d;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;
+    transition:all .2s ease;z-index:100;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:360px){h1{font-size:30px}.btn-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <main id="form">
+    <header>
+      <div class="logo"><i></i>Magic AI Studio</div>
+      <h1>Бриф</h1>
+      <p class="lead">Расскажите о проекте—я соберу мудборд, стиль и первые кадры. Отвечайте своими словами: чем конкретнее ответ, тем точнее результат.</p>
+    </header>
+
+    <div class="progress">
+      <div class="track"><div class="bar" id="bar"></div></div>
+      <div class="txt" id="progressTxt">Заполнено 0 из 11</div>
+    </div>
+
+    <div id="fields"></div>
+    <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+
+    <div class="actions">
+      <button class="btn primary" id="submitBtn" type="button">Собрать бриф</button>
+      <p class="hint">Черновик сохраняется в этом браузере. Можно закрыть страницу и вернуться позже.</p>
+    </div>
+
+    <div class="footer">
+      <b>Подсказка.</b> Пишите так, как объяснили бы дизайнеру вслух: без канцелярита и без попыток угадать «правильный» ответ. Отрицания и антипримеры важны не меньше пожеланий.
+    </div>
+  </main>
+
+  <section id="result">
+    <div class="done-head">
+      <div class="badge">✓</div>
+      <h2>Бриф собран</h2>
+      <p>Отправьте его в Magic AI Studio—или скопируйте и вставьте в чат.</p>
+    </div>
+    <div class="sent-banner" id="sentBanner" style="display:none">✓ Бриф отправлен в Magic AI Studio. Ничего дополнительно делать не нужно.</div>
+    <div class="result-card" id="resultText"></div>
+
+    <div class="actions">
+      <button class="btn gold" id="shareBtn" type="button">Отправить</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="copyBtn" type="button">Скопировать</button>
+        <a class="btn ghost" id="tgBtn" target="_blank" rel="noopener">В Telegram</a>
+        <button class="btn ghost" id="downloadBtn" type="button">Скачать .txt</button>
+        <button class="btn ghost" id="editBtn" type="button">Изменить</button>
+      </div>
+      <a class="btn ghost" id="mailBtn" style="margin-top:10px">На почту</a>
+      <p class="hint" id="sendHint">Кнопка «Отправить» откроет меню телефона—выберите Telegram, почту или мессенджер.</p>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const FORM_ENDPOINT = "https://formspree.io/f/mqpbdzyo";
+const OWNER_EMAIL = "";
+const OWNER_TELEGRAM = "";
+
+const QUESTIONS = [
+  { id:"contact", label:"Как к вам обращаться и как связаться", placeholder:"Имя, телефон или @telegram", hint:"Чтобы я мог задать уточняющий вопрос." },
+  { id:"brand", label:"Название проекта или бренда", placeholder:"Например: «ПОЛНОЧЬ» или «пока без названия»" },
+  { id:"what", label:"Что это и в какой сфере", placeholder:"Кофейня, бренд одежды, онлайн-школа, аниме-сериал…", hint:"Одно-два предложения о продукте или идее." },
+  { id:"service", type:"chips", label:"Что нужно сделать", hint:"Можно выбрать несколько вариантов.",
+    options:["AI-фото","AI-видео","Промо-ролик","Мультфильм / сериал","Музыка и озвучка","Логотип и дизайн","Аватар / цифровой двойник","Агент / автоматизация","Другое"] },
+  { id:"who", label:"Для кого этот проект", placeholder:"Возраст, город, чем занимаются, что любят", hint:"Портрет клиента, а не «все люди»." },
+  { id:"feeling", label:"Какое чувство должен вызывать", placeholder:"Спокойствие, уют, уверенность, лёгкую дерзость…" },
+  { id:"character", label:"Характер проекта", placeholder:"3–4 слова-якоря", hint:"Например: смелый • тёплый • ночной • премиальный." },
+  { id:"visual", label:"Визуальные предпочтения", placeholder:"Цвета, фактуры, свет, стиль, примеры", hint:"Что нравится и почему—можно ссылками." },
+  { id:"avoid", label:"Чего точно не должно быть", placeholder:"Чужие логотипы, лишние цвета, пафос, «детская» яркость…", hint:"Анти-референс: что точно не подходит." },
+  { id:"refs", label:"Ссылки на референсы и примеры", placeholder:"https://… , @канал или названия файлов", hint:"Что нравится по настроению, цвету, стилю—можно несколько." },
+  { id:"deadline", label:"Желаемый срок", placeholder:"Например: до 20 декабря, в течение недели, срочно" }
+];
+
+const STORAGE_KEY = "magic-brief-draft-v2";
+const $ = (s)=>document.querySelector(s);
+const fieldsBox = $("#fields");
+let state = {};
+let submitted = false;
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch(e){ state = {}; }
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+function renderFields(){
+  fieldsBox.innerHTML = QUESTIONS.map((q,i)=>{
+    const head = `<div class="q"><span class="num">${i+1}</span><label class="qtext">${q.label}</label></div>` +
+                 (q.hint ? `<div class="sub">${q.hint}</div>` : "");
+    if (q.type === "chips"){
+      const sel = Array.isArray(state[q.id]) ? state[q.id] : [];
+      const chips = q.options.map(o=>`<label class="chip"><input type="checkbox" data-id="${q.id}" value="${esc(o)}" ${sel.includes(o)?"checked":""}><span>${esc(o)}</span></label>`).join("");
+      return `<div class="card">${head}<div class="chips">${chips}</div></div>`;
+    }
+    return `<div class="card">${head}<textarea id="f_${q.id}" data-id="${q.id}" placeholder="${esc(q.placeholder)}" autocomplete="off">${esc(state[q.id]||"")}</textarea></div>`;
+  }).join("");
+
+  fieldsBox.querySelectorAll("textarea").forEach(ta=>{
+    ta.addEventListener("input", ()=>{ state[ta.dataset.id] = ta.value; saveDraft(); updateProgress(); });
+  });
+  fieldsBox.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
+    cb.addEventListener("change", ()=>{
+      const id = cb.dataset.id;
+      let arr = Array.isArray(state[id]) ? state[id] : [];
+      if (cb.checked){ if(!arr.includes(cb.value)) arr.push(cb.value); }
+      else { arr = arr.filter(v=>v!==cb.value); }
+      state[id] = arr; saveDraft(); updateProgress();
+    });
+  });
+}
+function saveDraft(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+function isFilled(q){ const v = state[q.id]; return Array.isArray(v) ? v.length > 0 : (v||"").trim().length > 0; }
+function filled(){ return QUESTIONS.filter(isFilled).length; }
+function updateProgress(){
+  const n = filled(), total = QUESTIONS.length;
+  $("#bar").style.width = Math.round(n/total*100) + "%";
+  $("#progressTxt").textContent = `Заполнено ${n} из ${total}`;
+}
+function val(q){ const v = state[q.id]; return Array.isArray(v) ? v.join(", ") : (v||"").trim(); }
+function buildText(){
+  const lines = ["БРИФ · MAGIC AI STUDIO"];
+  QUESTIONS.forEach((q,i)=>{ lines.push(""); lines.push(`${i+1}. ${q.label}:`); lines.push(val(q) || "—"); });
+  lines.push(""); lines.push("—"); lines.push("Заполнено: " + new Date().toLocaleDateString("ru-RU"));
+  return lines.join("\n");
+}
+
+async function submit(){
+  const missing = QUESTIONS.filter(q => !isFilled(q) && q.id !== "brand");
+  if (missing.length && missing[0].id === "contact"){
+    const first = document.getElementById("f_" + missing[0].id);
+    first.scrollIntoView({behavior:"smooth", block:"center"}); first.focus({preventScroll:true});
+    toast("Укажите, как с вами связаться"); return;
+  }
+  if (FORM_ENDPOINT){
+    const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Отправляем…";
+    try{
+      const res = await fetch(FORM_ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify({
+          _subject: "Бриф · Magic AI Studio",
+          _gotcha: document.getElementById("gotcha") ? document.getElementById("gotcha").value : "",
+          brief: buildText(),
+          answers: state,
+          submittedAt: new Date().toISOString()
+        }) });
+      if(!res.ok) throw new Error("bad status " + res.status);
+      submitted = true;
+      toast("Бриф отправлен");
+    }catch(e){ submitted = false; toast("Не удалось отправить—скопируйте текст вручную"); }
+    finally{ btn.disabled = false; btn.textContent = "Собрать бриф"; }
+  }
+  showResult();
+}
+function showResult(){
+  $("#resultText").textContent = buildText();
+  $("#sentBanner").style.display = submitted ? "block" : "none";
+  $("#shareBtn").style.display = submitted ? "none" : "flex";
+  $("#sendHint").textContent = submitted
+    ? "Хотите сохранить копию—скопируйте текст или скачайте файл."
+    : "Кнопка «Отправить» откроет меню телефона—выберите Telegram, почту или мессенджер.";
+  refreshDeliveryLinks();
+  $("#form").style.display = "none"; $("#result").style.display = "block";
+  window.scrollTo({top:0});
+}
+
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); let ok=false;
+    try{ ok = document.execCommand("copy"); }catch(_){}
+    document.body.removeChild(ta); return ok;
+  }
+}
+
+$("#submitBtn").addEventListener("click", submit);
+$("#editBtn").addEventListener("click", ()=>{ $("#result").style.display="none"; $("#form").style.display="block"; window.scrollTo({top:0}); });
+$("#copyBtn").addEventListener("click", async ()=>{ const ok = await copyText(buildText()); toast(ok?"Скопировано":"Не удалось скопировать"); });
+$("#shareBtn").addEventListener("click", async ()=>{
+  const text = buildText();
+  if (navigator.share){ try{ await navigator.share({title:"Бриф · Magic AI Studio", text}); }catch(e){} }
+  else { const ok = await copyText(text); toast(ok?"Текст скопирован—вставьте его в чат":"Не удалось скопировать"); }
+});
+$("#downloadBtn").addEventListener("click", ()=>{
+  const blob = new Blob([buildText()], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "magic-brief-" + new Date().toISOString().slice(0,10) + ".txt";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+});
+
+const tgBtn = $("#tgBtn"), mailBtn = $("#mailBtn");
+function refreshDeliveryLinks(){
+  const text = buildText();
+  const link = "https://t.me/share/url?url=" + encodeURIComponent(location.href.split("#")[0]) + "&text=" + encodeURIComponent(text);
+  if (OWNER_TELEGRAM){
+    tgBtn.href = "https://t.me/share/url?url=" + encodeURIComponent("https://t.me/" + OWNER_TELEGRAM) + "&text=" + encodeURIComponent(text);
+  } else {
+    tgBtn.href = link;
+  }
+  tgBtn.target = "_blank";
+  if (OWNER_EMAIL){
+    mailBtn.style.display = "flex";
+    mailBtn.href = "mailto:" + OWNER_EMAIL + "?subject=" + encodeURIComponent("Бриф · Magic AI Studio") + "&body=" + encodeURIComponent(text);
+  } else {
+    mailBtn.style.display = "none";
+  }
+}
+if (!FORM_ENDPOINT && !OWNER_TELEGRAM && !OWNER_EMAIL){
+  $("#sendHint").textContent = "Автоматическая отправка на почту включается в настройках файла. Пока кнопка «Отправить» открывает меню телефона.";
+}
+
+renderFields();
+updateProgress();
+refreshDeliveryLinks();
+</script>
+</body>
+</html>
